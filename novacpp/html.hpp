@@ -431,8 +431,47 @@ inline void serveStaticFile(const std::string &filePath, const std::string &mime
                             const httplib::Request &req, httplib::Response &res) {
   static std::mutex cache_mtx;
   static std::map<std::string, CachedStaticAsset> cache;
+  constexpr size_t MAX_RAM_CACHE_BYTES = 2 * 1024 * 1024; // 2 MB cap; stream larger media from disk
 
   bool dev = isDevMode();
+
+  // Check file size first so large media (e.g. MP4 trailers) stream in 64 KB chunks
+  // with native HTTP Range / 206 Partial Content support instead of buffering in RAM.
+  {
+    std::ifstream probe(filePath, std::ios::binary | std::ios::ate);
+    if (!probe.is_open()) {
+      res.status = 404;
+      return;
+    }
+    std::streamoff fsize = probe.tellg();
+    if (fsize > static_cast<std::streamoff>(MAX_RAM_CACHE_BYTES)) {
+      probe.close();
+      auto ifs = std::make_shared<std::ifstream>(filePath, std::ios::binary);
+      if (!ifs->is_open()) {
+        res.status = 404;
+        return;
+      }
+      res.set_header("Accept-Ranges", "bytes");
+      res.set_header("Cache-Control", dev ? "no-cache" : "public, max-age=3600");
+      res.set_content_provider(
+          static_cast<size_t>(fsize),
+          mimeType,
+          [ifs](size_t offset, size_t length, httplib::DataSink &sink) -> bool {
+            constexpr size_t CHUNK_SIZE = 65536; // 64 KB streaming buffer
+            char buf[CHUNK_SIZE];
+            size_t to_read = (length < CHUNK_SIZE) ? length : CHUNK_SIZE;
+            ifs->clear();
+            ifs->seekg(static_cast<std::streamoff>(offset), std::ios::beg);
+            if (!(*ifs)) return false;
+            ifs->read(buf, static_cast<std::streamsize>(to_read));
+            std::streamsize got = ifs->gcount();
+            if (got <= 0) return false;
+            return sink.write(buf, static_cast<size_t>(got));
+          });
+      return;
+    }
+  }
+
   std::string content;
   std::string etag;
 
