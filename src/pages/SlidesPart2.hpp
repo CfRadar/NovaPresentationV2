@@ -316,16 +316,11 @@ inline void renderSlides6To10(np::RenderContext& np) {
                 </p>
             </div>
 
-            <div class="stat-strip k-reveal" style="--d:3; width:100%; max-width:920px; text-align:left; background:var(--surface); border-radius:14px; border:1px solid var(--line);">
+            <div class="stat-strip k-reveal" style="--d:3; width:100%; max-width:820px; grid-template-columns:repeat(3, 1fr); text-align:left; background:var(--surface); border-radius:14px; border:1px solid var(--line);">
                 <div class="stat-cell">
                     <div class="stat-label">Live App Memory</div>
                     <div id="live-rss-mb" class="stat-val accent">-- MB</div>
                     <div class="stat-sub">Actual RAM used right now</div>
-                </div>
-                <div class="stat-cell">
-                    <div class="stat-label">Live Uptime</div>
-                    <div id="live-uptime" class="stat-val">--s</div>
-                    <div class="stat-sub">Direct from C++ server</div>
                 </div>
                 <div class="stat-cell">
                     <div class="stat-label">Version</div>

@@ -52,10 +52,8 @@
             if (!res.ok) return;
             const data = await res.json();
             const rssEl = document.getElementById('live-rss-mb');
-            const upEl  = document.getElementById('live-uptime');
             const verEl = document.getElementById('live-version');
             if (rssEl && data.rss_mb != null) rssEl.textContent = `${Number(data.rss_mb).toFixed(2)} MB`;
-            if (upEl  && data.uptime_s != null) upEl.textContent = `${data.uptime_s}s live`;
             if (verEl && data.version) verEl.textContent = `v${data.version}`;
         } catch (_) {}
     }
