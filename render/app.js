@@ -44,9 +44,11 @@
         });
     }
 
+    let telemetryTimer = null;
+
     async function refreshLiveTelemetry() {
         try {
-            const res = await fetch('/api/telemetry');
+            const res = await fetch('/api/telemetry', { cache: 'no-store' });
             if (!res.ok) return;
             const data = await res.json();
             const rssEl = document.getElementById('live-rss-mb');
@@ -56,6 +58,17 @@
             if (upEl  && data.uptime_s != null) upEl.textContent = `${data.uptime_s}s live`;
             if (verEl && data.version) verEl.textContent = `v${data.version}`;
         } catch (_) {}
+    }
+
+    function syncTelemetryPolling(slideIdx) {
+        if (telemetryTimer) {
+            clearInterval(telemetryTimer);
+            telemetryTimer = null;
+        }
+        if (slideIdx === 8 && !isStatic) {
+            refreshLiveTelemetry();
+            telemetryTimer = setInterval(refreshLiveTelemetry, 1000);
+        }
     }
 
     function updateNotes(idx) {
@@ -98,7 +111,7 @@
         });
 
         updateNotes(next);
-        if (next === 8) refreshLiveTelemetry();
+        syncTelemetryPolling(next);
 
         if (!isStatic && window.history && window.history.replaceState) {
             window.history.replaceState(null, '', `#slide=${next + 1}`);
