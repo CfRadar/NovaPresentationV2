@@ -1,0 +1,36 @@
+# Local build artifacts (prevents Windows/macOS CMakeCache.txt & binaries from leaking into Linux builds)
+build/
+out/
+*.exe
+*.obj
+*.pdb
+*.pch
+
+# Node dependencies and generated vendor output (rebuilt cleanly in Docker vendor stage)
+node_modules/
+render/dist/
+
+# Local databases, logs, and environment secrets
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+
+# Export scripts & slide export artifacts (not needed inside the runtime container)
+screenshots_v2/
+*.pdf
+*.pptx
+export_v2_pdf_pptx.py
+presentation_script_v2.txt
+
+# VCS and IDE metadata
+.git/
+.gitignore
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

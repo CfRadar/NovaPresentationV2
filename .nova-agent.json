@@ -1,0 +1,13 @@
+{
+  "version": "3.0.0",
+  "installed_at": "2026-12-27T07:20:43.349Z",
+  "agents": [
+    "antigravity",
+    "claude",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
+  "skills_count": 22,
+  "manifest_hash": "86182ebbc152b221"
+}
