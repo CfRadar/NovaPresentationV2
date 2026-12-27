@@ -137,7 +137,7 @@ inline void renderSlides6To10(np::RenderContext& np) {
     // SLIDE 07 - REAL DEPLOYED APPS & BUILT-IN KUBERNETES SCALING
     // =========================================================================
     np << R"html(
-    <section class="deck-slide" data-title="Real Apps & Cloud Scale" data-note="Show judges real proof: two complete apps already built on NovaCPP v5.0.3 (a 12 MB ChatGPT-style AI app and AlbertTree, live on Render with 23+ real users), backed by 1-deployment Docker and built-in Kubernetes scaling.">
+    <section class="deck-slide" data-title="Real Apps & Cloud Scale" data-note="Show judges real proof: two complete apps already built on NovaCPP (a 12 MB ChatGPT-style AI app and a full 1:1 YouTube Clone deployed live on Render at youtube-clone-cpp.onrender.com), backed by 1-deployment Docker and built-in Kubernetes scaling.">
         <div class="slide-chrome">
             <div class="slide-brand">
                 <img src="/assets/logo.png" alt="NovaCPP" />
@@ -171,12 +171,13 @@ inline void renderSlides6To10(np::RenderContext& np) {
                 <div class="panel" style="display:flex; flex-direction:column; gap:10px;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span class="stat-label" style="margin:0; color:var(--emerald);">Live App 02 &middot; Deployed on Render</span>
-                        <span class="slide-tag">23+ Live Trees</span>
+                        <span class="slide-tag">1:1 Full Clone</span>
                     </div>
-                    <strong style="font-size:1.25rem;">AlbertTree: 3D Three.js + MongoDB Atlas</strong>
+                    <strong style="font-size:1.25rem;">Full 1:1 YouTube Clone in C++</strong>
                     <p style="margin:0; font-size:0.88rem; color:var(--ink-2); line-height:1.55;">
-                        Interactive 3D Christmas tree web app deployed in a single Docker container with shareable links, live 3D gifts for every friend, countdown unlock, and responsive phone + desktop design.
+                        Complete YouTube replica built natively with NovaCPP and deployed live in a single container, featuring responsive video feeds, watch pages, search, and interactive playback UI.
                     </p>
+                    <a href="https://youtube-clone-cpp.onrender.com/" target="_blank" class="mono" style="font-size:0.8rem; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; width:fit-content;">youtube-clone-cpp.onrender.com</a>
                 </div>
             </div>
 

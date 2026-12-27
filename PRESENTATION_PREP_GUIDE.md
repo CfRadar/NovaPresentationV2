@@ -108,7 +108,7 @@
 ### Slide 07 — Real Apps & Cloud Scale (`4:10 – 4:50`)
 > *"This isn't a toy prototype — we proved v5.0.3 with two real apps:*
 > *First, a full **ChatGPT-style AI assistant** with dark/light mode, Markdown, snowfall animation, and saved SQLite history running in just **12 megabytes of RAM**.*
-> *Second, **AlbertTree**, a 3D Three.js and MongoDB Atlas holiday app deployed live on Render in a single Docker container, already serving **23+ real users' 3D trees** on both phones and desktops.*
+> *Second, a **full 1:1 YouTube Clone** built natively in C++ with NovaCPP and deployed live on Render at `youtube-clone-cpp.onrender.com` in a single container — complete with video feeds, watch pages, search, and responsive playback UI.*
 > *Everything is verified by **22 out of 22 passing automated tests**."*
 
 ---

@@ -31,7 +31,7 @@ And here is what that means financially for 100,000 monthly active users: a trad
 [SLIDE 07 - REAL APPS & CLOUD SCALE | 4:05 to 4:50]
 "We proved this with two real applications built on NovaCPP v5.0.3:
 First, a ChatGPT-style AI assistant with dark and light mode, Markdown formatting, and saved history running in just 12 MB of RAM.
-Second, AlbertTree, a 3D Three.js and MongoDB Atlas holiday app deployed live on Render in a single Docker container, already serving 23+ real user trees on both phones and desktops.
+Second, a full 1:1 YouTube Clone built in C++ with NovaCPP and deployed live on Render at youtube-clone-cpp.onrender.com in a single container, complete with video feeds, watch pages, search, and responsive playback UI.
 Everything is backed by built-in Kubernetes scaling, automatic crash recovery, and 22 out of 22 passing automated tests."
 
 [SLIDE 08 - BUILT FOR AI CODING TOOLS | 4:50 to 5:20]
